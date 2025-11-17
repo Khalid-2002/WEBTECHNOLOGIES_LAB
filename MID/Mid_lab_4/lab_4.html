@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>health News Website - Comment System</title>
+
+<style>
+/* Reset & Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: #0059b3;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 5px 0 0 0;
+    font-size: 16px;
+}
+
+/* Main container */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* Articles */
+.news-article {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.news-article h2 {
+    margin-top: 0;
+    font-size: 26px;
+    color: #0059b3;
+}
+
+.news-article p {
+    font-size: 16px;
+    text-align: justify;
+}
+
+/* Comment Section */
+.comment-section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.comment-section h3 {
+    margin-top: 0;
+    color: #0059b3;
+}
+
+/* Stats */
+.stats-container {
+    background: #eef2f5;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    font-size: 14px;
+}
+
+textarea { resize: vertical; }
+
+/* Button */
+button {
+    background: #0059b3;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #004494;
+}
+
+/* Error Messages */
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+/* Star Ratings */
+.star-container { margin: 10px 0; }
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.star-rating span {
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaa;
+    margin-left: 5px;
+    transition: color 0.2s;
+}
+
+.star-rating span.selected,
+.star-rating span:hover,
+.star-rating span:hover ~ span {
+    color: gold;
+}
+
+/* Comments List */
+.comment-list {
+    margin-top: 20px;
+}
+
+.comment-box {
+    background: #f9f9f9;
+    padding: 15px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #0059b3;
+}
+
+.comment-box strong {
+    color: #0059b3;
+}
+
+.comment-box p { margin: 5px 0; font-size: 14px; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Global Health News </h1>
+    <p>Reliable news and analysis from around the world</p>
+</header>
+
+<main>
+    <!-- ARTICLE 1 -->
+    <article class="news-article">
+        <h2>Slowing Global Health Gains: A Wake-Up Call</h2>
+        <p>Despite decades of progress in global health, recent statistics reveal an alarming slowdown in health improvements worldwide, signaling a critical wake-up call for governments, international organizations, and public health institutions. According to the World Health Organization’s 2025 World Health Statistics Report, global life expectancy fell by approximately 1.8 years between 2019 and 2021, primarily due to the COVID-19 pandemic and its cascading effects on health systems. This decline has disproportionately affected vulnerable populations in low- and middle-income countries, where healthcare infrastructure was already under strain. Key indicators, such as maternal and child mortality, immunization coverage, and access to essential healthcare services, show signs of stagnation or regression. Non-communicable diseases, including cardiovascular conditions, diabetes, and cancer, continue to rise, contributing to increased premature mortality. Mental health challenges, particularly anxiety and depression exacerbated by the pandemic, have further eroded the global burden of healthy life years. Compounding these issues is the growing shortage of trained healthcare professionals, with projections indicating a gap of over 11 million workers by 2030, predominantly in regions already facing resource constraints. Infectious diseases like malaria and tuberculosis continue to pose threats, while progress in vaccination coverage and disease surveillance remains inconsistent. The WHO emphasizes the urgent need for strategic investments in resilient health systems, equitable healthcare delivery, robust data collection, and workforce development. Addressing these multifaceted challenges is essential not only to recover lost ground but also to safeguard long-term health gains, reduce inequalities, and strengthen the world’s capacity to respond effectively to future health crises.</p>
+    </article>
+
+    <!-- COMMENT SYSTEM 1 -->
+    <section class="comment-section">
+        <div class="stats-container">
+            <h3>Reader Engagement</h3>
+            <p><strong>Total Comments:</strong> <span id="total1">0</span></p>
+            <p><strong>Average Rating:</strong> <span id="avg1">0</span> ⭐</p>
+        </div>
+
+        <h3>Leave a Comment</h3>
+        <form id="form1">
+            <input type="text" id="name1" placeholder="Your Name *">
+            <small id="nameErr1" class="error"></small>
+
+            <input type="text" id="email1" placeholder="Email (Optional)">
+            <small id="emailErr1" class="error"></small>
+
+            <textarea id="comment1" placeholder="Your Comment *"></textarea>
+            <small id="commentErr1" class="error"></small>
+
+            <div class="star-container">
+                <label>Rate This Article:</label>
+                <div class="star-rating" id="stars1">
+                    <span data-s="5">★</span>
+                    <span data-s="4">★</span>
+                    <span data-s="3">★</span>
+                    <span data-s="2">★</span>
+                    <span data-s="1">★</span>
+                </div>
+                <p>Selected Rating: <span id="rate1">0</span></p>
+            </div>
+
+            <button type="submit">Submit Comment</button>
+        </form>
+
+        <div id="list1" class="comment-list"></div>
+    </section>
+
+    <!-- ARTICLE 2 -->
+    <article class="news-article">
+        <h2>Focused on informing and inspiring, the company provides high-quality articles, compelling features, and dynamic multimedia content to a worldwide audience.</h2>
+        <p>Focused on informing and inspiring, the company provides high-quality articles, compelling features, and dynamic multimedia content to a worldwide audience. At the heart of its mission is a commitment to delivering timely, accurate, and engaging content that not only informs readers but also sparks curiosity and critical thinking. By covering a diverse range of topics—from global news and cultural stories to technological innovations and social issues—the company ensures that its audience remains well-informed about the world around them. Its team of experienced journalists, editors, and multimedia specialists works tirelessly to craft stories that are both meaningful and memorable, blending insightful reporting with captivating narratives. Beyond written content, the company embraces a variety of multimedia formats, including videos, podcasts, and interactive features, allowing audiences to engage with stories in ways that suit their preferences and lifestyles. Accessibility and reach are also core priorities; the company leverages modern digital platforms and social media channels to make content available to readers around the globe, breaking down geographical and cultural barriers. Moreover, the company values credibility, transparency, and ethical reporting, ensuring that every piece of content is reliable and thoughtfully curated. By combining journalistic excellence with innovative storytelling, the company not only informs its audience but also inspires them to explore, learn, and engage with the world. In doing so, it establishes itself as a trusted global source of knowledge, insight, and inspiration, delivering content that resonates with readers and leaves a lasting impact on communities worldwide.</p>
+    </article>
+
+    <!-- COMMENT SYSTEM 2 -->
+    <section class="comment-section">
+        <div class="stats-container">
+            <h3>Reader Engagement</h3>
+            <p><strong>Total Comments:</strong> <span id="total2">0</span></p>
+            <p><strong>Average Rating:</strong> <span id="avg2">0</span> ⭐</p>
+        </div>
+
+        <h3>Leave a Comment</h3>
+        <form id="form2">
+            <input type="text" id="name2" placeholder="Your Name *">
+            <small id="nameErr2" class="error"></small>
+
+            <input type="text" id="email2" placeholder="Email (Optional)">
+            <small id="emailErr2" class="error"></small>
+
+            <textarea id="comment2" placeholder="Your Comment *"></textarea>
+            <small id="commentErr2" class="error"></small>
+
+            <div class="star-container">
+                <label>Rate This Article:</label>
+                <div class="star-rating" id="stars2">
+                    <span data-s="5">★</span>
+                    <span data-s="4">★</span>
+                    <span data-s="3">★</span>
+                    <span data-s="2">★</span>
+                    <span data-s="1">★</span>
+                </div>
+                <p>Selected Rating: <span id="rate2">0</span></p>
+            </div>
+
+            <button type="submit">Submit Comment</button>
+        </form>
+
+        <div id="list2" class="comment-list"></div>
+    </section>
+</main>
+
+<script>
+// Arrays
+let comments1=[], ratings1=[];
+let comments2=[], ratings2=[];
+
+// Star setup
+function setupStars(sectionId, displayId, ratingArray){
+    document.querySelectorAll(`#${sectionId} span`).forEach(star=>{
+        star.onclick=function(){
+            let rating=parseInt(this.dataset.s);
+            ratingArray[0]=rating;
+            document.getElementById(displayId).textContent=rating;
+            document.querySelectorAll(`#${sectionId} span`).forEach(s=>s.classList.remove("selected"));
+            for(let i=0;i<rating;i++){
+                document.querySelectorAll(`#${sectionId} span`)[i].classList.add("selected");
+            }
+        }
+    });
+}
+
+setupStars("stars1","rate1",ratings1);
+setupStars("stars2","rate2",ratings2);
+
+// Form setup
+function setupForm(formId,nameId,emailId,commentId,errN,errE,errC,listId,totalId,avgId,commentArray,ratingArray){
+    document.getElementById(formId).onsubmit=function(e){
+        e.preventDefault();
+        let name=document.getElementById(nameId).value.trim();
+        let email=document.getElementById(emailId).value.trim();
+        let comment=document.getElementById(commentId).value.trim();
+
+        document.getElementById(errN).textContent="";
+        document.getElementById(errE).textContent="";
+        document.getElementById(errC).textContent="";
+
+        let valid=true;
+        if(name.length<2||name.length>50){document.getElementById(errN).textContent="Name should be 2-50 chars"; valid=false;}
+        if(email.length>0&&!email.includes("@")){document.getElementById(errE).textContent="Invalid email"; valid=false;}
+        if(comment.length<10||comment.length>500){document.getElementById(errC).textContent="Comment should be 10-500 chars"; valid=false;}
+        if(!valid)return;
+
+        commentArray.push([name,email,comment,ratingArray[0]||0]);
+        document.getElementById(totalId).textContent=commentArray.length;
+
+        let validRatings=commentArray.map(c=>c[3]).filter(r=>r>0);
+        let avg=validRatings.length>0?(validRatings.reduce((a,b)=>a+b,0)/validRatings.length).toFixed(1):0;
+        document.getElementById(avgId).textContent=avg;
+
+        let div=document.createElement("div");
+        div.className="comment-box";
+        div.innerHTML=`<strong>${name}</strong> (${email||"No Email"})<p>${comment}</p><p>Rating: ${ratingArray[0]?ratingArray[0]+" ⭐":"No Rating"}</p>`;
+        document.getElementById(listId).appendChild(div);
+
+        ratingArray[0]=0;
+        this.reset();
+        document.getElementById(avgId.replace("avg","rate")).textContent=0;
+    }
+}
+
+setupForm("form1","name1","email1","comment1","nameErr1","emailErr1","commentErr1","list1","total1","avg1",comments1,ratings1);
+setupForm("form2","name2","email2","comment2","nameErr2","emailErr2","commentErr2","list2","total2","avg2",comments2,ratings2);
+</script>
+
+</body>
+</html>
